@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luma</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.hero {
+  position: relative;
+  height: 800px;
+  overflow: hidden;
+  background-color: #0024FF; /* fundo azul */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.hero img {
+  max-width: 300px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #0024FF;
+  color: white;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.whats {
+  background: #25D366;
+}
+
+.result {
+  margin-top: 15px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.aviso {
+  margin-top: 20px;
+  padding: 15px 20px;
+  background-color: #0018CC; /* azul mais escuro para contraste */
+  color: white;
+  border-radius: 10px;
+  max-width: 420px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .container {
+    margin: 20px;
+  }
+
+  .aviso {
+    margin: 15px 20px 0 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+  <!-- LOGO -->
+  <img src="./logo-luma.png" alt="Luma Ar Condicionado">
+
+  <!-- FORM -->
+  <div class="container">
+    <input type="number" id="area" placeholder="Tamanho do ambiente (m²)">
+    <input type="number" id="pessoas" placeholder="Pessoas no ambiente">
+    <input type="number" id="eletronicos" placeholder="Eletrônicos no ambiente">
+
+    <select id="sol">
+      <option value="0">Pouco sol</option>
+      <option value="800">Muito sol</option>
+    </select>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="result" id="resultado"></div>
+
+    <a id="whatsLink" href="#" target="_blank">
+      <button class="whats">WhatsApp Luma</button>
+    </a>
+  </div>
+
+  <!-- FRASE DE AVISO -->
+  <div class="aviso">
+    Os valores fornecidos são apenas referenciais. Para a escolha ideal do aparelho, fale com um técnico Luma.
+  </div>
+
+</div>
+
+<script>
+function calcular() {
+  let area = document.getElementById("area").value || 0;
+  let pessoas = document.getElementById("pessoas").value || 0;
+  let eletronicos = document.getElementById("eletronicos").value || 0;
+  let sol = parseInt(document.getElementById("sol").value);
+
+  let total = (area * 600) + (pessoas * 600) + (eletronicos * 600) + sol;
+
+  // Arredonda sempre para o múltiplo de 6.000 mais próximo e limita até 60.000
+  total = Math.ceil(total / 6000) * 6000;
+  if (total > 60000) total = 60000;
+
+  document.getElementById("resultado").innerHTML = total + " BTUs";
+
+  let mensagem = "Olá! Preciso de um ar de aproximadamente " + total + " BTUs.";
+  document.getElementById("whatsLink").href =
+    "https://wa.me/5514996038003?text=" + encodeURIComponent(mensagem);
+}
+</script>
+
+</body>
+</html>
